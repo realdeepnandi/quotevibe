@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch screen matches splash screen background -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Light minimalistic background matching splash screen -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#FAFBFC"
+                android:centerColor="#F8F9FA"
+                android:endColor="#F5F7FA" />
+        </shape>
+    </item>
+</layer-list>
