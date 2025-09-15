@@ -1,6 +1,7 @@
 import '../../core/app_export.dart';
 import '../../core/services/quotes_service.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -117,10 +118,17 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFAFBFC),
-      body: SafeArea(
-        child: Container(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) return;
+        // Exit the app when back button is pressed
+        SystemNavigator.pop();
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFFFAFBFC),
+        body: SafeArea(
+          child: Container(
           height: 100.h,
           width: 100.w,
           decoration: const BoxDecoration(
@@ -186,6 +194,7 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
           ),
         ),
       ),
+    ),
     );
   }
 
